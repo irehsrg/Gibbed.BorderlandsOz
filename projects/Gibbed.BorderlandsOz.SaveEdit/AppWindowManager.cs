@@ -31,7 +31,8 @@ namespace Gibbed.BorderlandsOz.SaveEdit
 {
     internal class AppWindowManager : WindowManager
     {
-        private const string _WindowTitle = "Gibbed's Borderlands: The Pre-Sequel! Save Editor";
+        private const string _WindowTitle =
+            "Gibbed's Borderlands: The Pre-Sequel! Save Editor (community part-names mod)";
         private const double _WindowWidth = 800.0 + 95.0;
         private const double _WindowHeight = 560.0;
         private const string _WindowIconPath = "pack://application:,,,/Resources/Jack.png";
@@ -85,6 +86,8 @@ namespace Gibbed.BorderlandsOz.SaveEdit
 
                 window.Icon = BitmapFrame.Create(new Uri(_WindowIconPath, UriKind.RelativeOrAbsolute));
             }
+
+            ModernWpf.Controls.Primitives.WindowHelper.SetUseModernWindowStyle(window, true);
 
             return window;
         }

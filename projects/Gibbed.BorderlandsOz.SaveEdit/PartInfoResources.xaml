@@ -1,0 +1,65 @@
+<!--
+Part-names addition: annotates asset-path dropdowns with in-game part names,
+stat effects, and name prefixes (data from https://bl2.parts, TPS-filtered).
+The ItemTemplate is only applied when DisplayMemberPath is unset, so combos
+that display objects (e.g. item type filters) keep their normal behavior.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:gbx="clr-namespace:Gibbed.Gearbox.WPF;assembly=Gibbed.Gearbox.WPF"
+                    xmlns:local="clr-namespace:Gibbed.BorderlandsOz.SaveEdit"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <local:PartInfoConverter x:Key="PartInfoConverter" />
+    <DataTemplate x:Key="PartInfoItemTemplate">
+        <StackPanel Orientation="Vertical"
+                    Background="Transparent"
+                    ToolTip="{Binding Converter={StaticResource PartInfoConverter}, ConverterParameter=tooltip}"
+                    ToolTipService.InitialShowDelay="400"
+                    ToolTipService.ShowDuration="60000">
+            <TextBlock Text="{Binding}" />
+            <TextBlock FontSize="11.5"
+                       Foreground="{DynamicResource SystemControlForegroundAccentBrush}"
+                       Margin="8,0,0,1"
+                       TextTrimming="CharacterEllipsis"
+                       Text="{Binding Converter={StaticResource PartInfoConverter}}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <Trigger Property="Text"
+                                     Value="{x:Null}">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </Trigger>
+                            <Trigger Property="Text"
+                                     Value="">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+    </DataTemplate>
+    <Style BasedOn="{StaticResource {x:Type ComboBox}}"
+           TargetType="{x:Type gbx:MyComboBox}">
+        <Setter Property="ToolTipService.InitialShowDelay"
+                Value="400" />
+        <Setter Property="ToolTipService.ShowDuration"
+                Value="60000" />
+        <Setter Property="ToolTip">
+            <Setter.Value>
+                <Binding Converter="{StaticResource PartInfoConverter}"
+                         ConverterParameter="tooltip"
+                         Path="Text"
+                         RelativeSource="{RelativeSource Self}" />
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="DisplayMemberPath"
+                     Value="">
+                <Setter Property="ItemTemplate"
+                        Value="{StaticResource PartInfoItemTemplate}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

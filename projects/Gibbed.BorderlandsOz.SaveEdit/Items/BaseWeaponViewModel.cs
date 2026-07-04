@@ -84,6 +84,40 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             this.DisplayName = GenerateDisplayName(this.WeaponType, this.PrefixPart, this.TitlePart);
         }
 
+        private void NotifyStatsChanged()
+        {
+            this.NotifyOfPropertyChange(nameof(StatsPreview));
+            this.NotifyOfPropertyChange(nameof(HasStatsPreview));
+        }
+
+        public WeaponStatsCalculator.CardStats StatsPreview
+        {
+            get
+            {
+                return WeaponStatsCalculator.Compute(
+                    this.WeaponType,
+                    this.Manufacturer,
+                    this.ManufacturerGradeIndex,
+                    new[]
+                    {
+                        this.BodyPart,
+                        this.GripPart,
+                        this.BarrelPart,
+                        this.SightPart,
+                        this.StockPart,
+                        this.ElementalPart,
+                        this.Accessory1Part,
+                        this.Accessory2Part,
+                        this.MaterialPart,
+                    });
+            }
+        }
+
+        public bool HasStatsPreview
+        {
+            get { return this.StatsPreview != null; }
+        }
+
         #region Properties
         public string WeaponType
         {
@@ -92,6 +126,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.WeaponType = value;
                 this.NotifyOfPropertyChange(nameof(WeaponType));
+                this.NotifyStatsChanged();
                 this.BuildBalanceAssets();
                 this.UpdateDisplayName();
             }
@@ -115,6 +150,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.Manufacturer = value;
                 this.NotifyOfPropertyChange(nameof(Manufacturer));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -125,6 +161,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.ManufacturerGradeIndex = value;
                 this.NotifyOfPropertyChange(nameof(ManufacturerGradeIndex));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -135,6 +172,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.BodyPart = value;
                 this.NotifyOfPropertyChange(nameof(BodyPart));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -145,6 +183,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.GripPart = value;
                 this.NotifyOfPropertyChange(nameof(GripPart));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -155,6 +194,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.BarrelPart = value;
                 this.NotifyOfPropertyChange(nameof(BarrelPart));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -165,6 +205,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.SightPart = value;
                 this.NotifyOfPropertyChange(nameof(SightPart));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -175,6 +216,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.StockPart = value;
                 this.NotifyOfPropertyChange(nameof(StockPart));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -185,6 +227,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.ElementalPart = value;
                 this.NotifyOfPropertyChange(nameof(ElementalPart));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -195,6 +238,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.Accessory1Part = value;
                 this.NotifyOfPropertyChange(nameof(Accessory1Part));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -205,6 +249,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.Accessory2Part = value;
                 this.NotifyOfPropertyChange(nameof(Accessory2Part));
+                this.NotifyStatsChanged();
             }
         }
 
@@ -215,6 +260,7 @@ namespace Gibbed.BorderlandsOz.SaveEdit
             {
                 this._Weapon.MaterialPart = value;
                 this.NotifyOfPropertyChange(nameof(MaterialPart));
+                this.NotifyStatsChanged();
             }
         }
 

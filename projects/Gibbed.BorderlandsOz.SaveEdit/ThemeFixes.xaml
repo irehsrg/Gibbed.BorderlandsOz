@@ -1,0 +1,24 @@
+<!--
+Theme gap fixes for ModernWpf: it ships no ToolBar/ToolBarTray styles, so
+those controls keep the classic light chrome, which is unreadable when the
+app follows a dark system theme. These styles pin them to theme brushes.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style TargetType="{x:Type ToolBarTray}">
+        <Setter Property="Background"
+                Value="{DynamicResource SystemControlBackgroundChromeMediumBrush}" />
+    </Style>
+    <Style TargetType="{x:Type ToolBar}">
+        <Setter Property="Background"
+                Value="{DynamicResource SystemControlBackgroundChromeMediumBrush}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+    </Style>
+    <Style TargetType="{x:Type StatusBar}">
+        <Setter Property="Background"
+                Value="{DynamicResource SystemControlBackgroundChromeMediumBrush}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+    </Style>
+</ResourceDictionary>

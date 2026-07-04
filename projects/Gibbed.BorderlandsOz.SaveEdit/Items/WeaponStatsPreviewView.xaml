@@ -1,0 +1,84 @@
+<!--
+Live weapon stat preview (part of the community part-names mod).
+Binds to BaseWeaponViewModel.StatsPreview; hidden when the weapon type is
+unknown (e.g. "None" or a custom path the stat data doesn't cover).
+-->
+<UserControl x:Class="Gibbed.BorderlandsOz.SaveEdit.WeaponStatsPreviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="StatLabel"
+               TargetType="TextBlock">
+            <Setter Property="FontSize"
+                    Value="10" />
+            <Setter Property="Foreground"
+                    Value="Gray" />
+            <Setter Property="HorizontalAlignment"
+                    Value="Center" />
+        </Style>
+        <Style x:Key="StatValue"
+               TargetType="TextBlock">
+            <Setter Property="FontWeight"
+                    Value="Bold" />
+            <Setter Property="HorizontalAlignment"
+                    Value="Center" />
+            <Setter Property="TextTrimming"
+                    Value="CharacterEllipsis" />
+        </Style>
+    </UserControl.Resources>
+    <GroupBox Header="In-Game Stats (approximate)"
+              Margin="3"
+              Visibility="{Binding Path=HasStatsPreview, Converter={StaticResource BoolToVisibility}}">
+        <UniformGrid Rows="1"
+                     Margin="0,2,0,2">
+            <StackPanel>
+                <TextBlock Style="{StaticResource StatLabel}"
+                           Text="Damage" />
+                <TextBlock Style="{StaticResource StatValue}"
+                           Text="{Binding Path=StatsPreview.Damage, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource StatLabel}"
+                           Text="Accuracy" />
+                <TextBlock Style="{StaticResource StatValue}"
+                           Text="{Binding Path=StatsPreview.Accuracy, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource StatLabel}"
+                           Text="Fire Rate" />
+                <TextBlock Style="{StaticResource StatValue}"
+                           Text="{Binding Path=StatsPreview.FireRate, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource StatLabel}"
+                           Text="Reload" />
+                <TextBlock Style="{StaticResource StatValue}"
+                           Text="{Binding Path=StatsPreview.ReloadSpeed, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource StatLabel}"
+                           Text="Magazine" />
+                <TextBlock Style="{StaticResource StatValue}"
+                           Text="{Binding Path=StatsPreview.MagazineSize, Mode=OneWay}" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Style="{StaticResource StatLabel}"
+                           Text="Element" />
+                <TextBlock Style="{StaticResource StatValue}"
+                           Text="{Binding Path=StatsPreview.Element, Mode=OneWay}" />
+                <TextBlock FontSize="9"
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           Text="{Binding Path=StatsPreview.StatusChance, Mode=OneWay}" />
+                <TextBlock FontSize="9"
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           Text="{Binding Path=StatsPreview.StatusDamage, Mode=OneWay}" />
+            </StackPanel>
+        </UniformGrid>
+    </GroupBox>
+</UserControl>

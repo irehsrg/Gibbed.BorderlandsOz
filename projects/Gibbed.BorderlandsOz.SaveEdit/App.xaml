@@ -24,16 +24,21 @@
 <Application x:Class="Gibbed.BorderlandsOz.SaveEdit.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:local="clr-namespace:Gibbed.BorderlandsOz.SaveEdit"
+             xmlns:ui="http://schemas.modernwpf.com/2019"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <ui:ThemeResources />
+                <ui:XamlControlsResources />
                 <ResourceDictionary>
                     <!-- ReSharper disable InconsistentNaming -->
                     <local:AppBootstrapper x:Key="bootstrapper" />
                     <!-- ReSharper restore InconsistentNaming -->
                 </ResourceDictionary>
                 <ResourceDictionary Source="AccessiblePropertyGrid.xaml" />
+                <ResourceDictionary Source="PartInfoResources.xaml" />
+                <ResourceDictionary Source="ThemeFixes.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

@@ -1,7 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net40</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
     <AssemblyTitle>Gibbed's Borderlands: The Pre-Sequel! Save Editor</AssemblyTitle>
     <Company>Gibbed</Company>
     <Authors>Gibbed</Authors>
@@ -26,6 +29,12 @@
   <ItemGroup>
     <PackageReference Include="Caliburn.Micro" Version="1.5.1" />
     <PackageReference Include="Extended.Wpf.Toolkit" Version="2.7.0" />
+    <PackageReference Include="ModernWpfUI" Version="0.9.6" />
+    <PackageReference Include="Newtonsoft.Json" Version="12.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\PartsData\partinfo.json" />
+    <EmbeddedResource Include="Resources\PartsData\weaponstats.json" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="Caliburn.Micro.Contrib, Version=1.0.1.0, Culture=neutral, PublicKeyToken=23b8ce3a92a0a872, processorArchitecture=MSIL">

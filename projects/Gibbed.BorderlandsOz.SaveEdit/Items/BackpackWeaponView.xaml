@@ -26,6 +26,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:gbx="clr-namespace:Gibbed.Gearbox.WPF;assembly=Gibbed.Gearbox.WPF"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:Gibbed.BorderlandsOz.SaveEdit"
              xmlns:v="clr-namespace:Gibbed.BorderlandsOz.SaveEdit.Validators"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
@@ -46,6 +47,7 @@
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -560,12 +562,15 @@
                             Value="{Binding Path=GameStage, UpdateSourceTrigger=PropertyChanged}"
                             Minimum="0"
                             Maximum="127" />
-        <Label Grid.Row="17"
+        <local:WeaponStatsPreviewView Grid.Row="17"
+                                      Grid.Column="0"
+                                      Grid.ColumnSpan="2" />
+        <Label Grid.Row="18"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
                VerticalContentAlignment="Top"
                Content="Quick Slot:" />
-        <StackPanel Grid.Row="17"
+        <StackPanel Grid.Row="18"
                     Grid.Column="1"
                     StackPanel.Orientation="Vertical">
             <RadioButton Content="None"
@@ -589,12 +594,12 @@
                          VerticalAlignment="Center">
             </RadioButton>
         </StackPanel>
-        <Label Grid.Row="18"
+        <Label Grid.Row="19"
                Grid.Column="0"
                HorizontalContentAlignment="Right"
                VerticalContentAlignment="Top"
                Content="Mark:" />
-        <StackPanel Grid.Row="18"
+        <StackPanel Grid.Row="19"
                     Grid.Column="1"
                     StackPanel.Orientation="Vertical">
             <RadioButton Content="Standard"
